@@ -1,0 +1,7 @@
+PyQt5
+PyQtWebEngine
+requests
+beautifulsoup4
+sqlmapapi-client
+jinja2
+weasyprint

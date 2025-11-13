@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Laraspider Report - T4z4r</title>
+  <style>
+    body { font-family: Arial; background: #0d1117; color: #f0f6fc; padding: 20px; }
+    h1 { color: #f78166; }
+    h2, h3 { color: #ff6b6b; }
+    ul { background: #161b22; padding: 15px; border-radius: 8px; }
+    .footer { margin-top: 50px; text-align: center; color: #8b949e; }
+  </style>
+</head>
+<body>
+  <h1>Laraspider Security Report</h1>
+  <p><b>Author:</b> T4z4r</p>
+  <p><b>Target:</b> {{ target }}</p>
+  <p><b>Time:</b> {{ timestamp }}</p>
+
+  <h2>OWASP Top 10 Findings</h2>
+  {% for cat, items in owasp.items() %}
+    {% if items %}
+      <h3>{{ cat }}</h3>
+      <ul>{% for i in items %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% endif %}
+  {% endfor %}
+
+  <h2>Nuclei Findings</h2>
+  <ul>{% for r in nuclei %}<li>{{ r }}</li>{% endfor %}</ul>
+
+  <div class="footer">Laraspider v1.0 - Ethical Testing Only</div>
+</body>
+</html>
